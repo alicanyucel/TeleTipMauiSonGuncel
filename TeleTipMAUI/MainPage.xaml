@@ -1,0 +1,74 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="TeleTipMAUI.MainPage"
+             Title="Sağlık Özeti"
+             BackgroundColor="#F4F7FB">
+    <ScrollView>
+        <VerticalStackLayout Padding="22,24" Spacing="18">
+            <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto">
+                <Label Text="Sağlık özeti" FontSize="28" FontAttributes="Bold" TextColor="#17233B" />
+                <Label x:Name="DateLabel" Grid.Row="1" Text="Bugün" FontSize="14" TextColor="#68758C" />
+                <Border Grid.Column="1" Grid.RowSpan="2" Padding="12,8" BackgroundColor="#E6F6EF" StrokeThickness="0" StrokeShape="RoundRectangle 18" VerticalOptions="Center">
+                    <HorizontalStackLayout Spacing="7" VerticalOptions="Center">
+                        <Ellipse WidthRequest="9" HeightRequest="9" Fill="#20A56B" />
+                        <Label x:Name="ConnectionLabel" Text="Bağlı" FontSize="12" FontAttributes="Bold" TextColor="#16784C" />
+                    </HorizontalStackLayout>
+                </Border>
+            </Grid>
+
+            <Border Padding="18" BackgroundColor="#192C52" StrokeThickness="0" StrokeShape="RoundRectangle 22">
+                <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto,Auto">
+                    <Label Text="HAREKET" FontSize="12" CharacterSpacing="1.4" TextColor="#B8C8E6" />
+                    <Label x:Name="StepsLabel" Grid.Row="1" Text="—" FontSize="34" FontAttributes="Bold" TextColor="White" />
+                    <Label Grid.Row="2" Text="adım bugün" FontSize="14" TextColor="#B8C8E6" />
+                    <Label Grid.Column="1" Grid.RowSpan="3" Text="✦" FontSize="34" TextColor="#83D7BB" VerticalOptions="Center" />
+                </Grid>
+            </Border>
+
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                <Border Padding="16" BackgroundColor="White" Stroke="#E4EAF2" StrokeShape="RoundRectangle 18">
+                    <VerticalStackLayout Spacing="9">
+                        <Label x:Name="HeartRateTitleLabel" Text="NABIZ · SON ÖLÇÜM" FontSize="11" CharacterSpacing="1.1" TextColor="#738099" />
+                        <Label x:Name="HeartRateLabel" Text="—" FontSize="25" FontAttributes="Bold" TextColor="#D9485F" />
+                        <Label x:Name="HeartRateTimeLabel" Text="Health Connect geçmişi" FontSize="11" TextColor="#738099" />
+                    </VerticalStackLayout>
+                </Border>
+                <Border Grid.Column="1" Padding="16" BackgroundColor="White" Stroke="#E4EAF2" StrokeShape="RoundRectangle 18">
+                    <VerticalStackLayout Spacing="9">
+                        <Label Text="TANSİYON" FontSize="11" CharacterSpacing="1.1" TextColor="#738099" />
+                        <Label x:Name="BloodPressureLabel" Text="—" FontSize="25" FontAttributes="Bold" TextColor="#5946A8" />
+                        <Label x:Name="BloodPressureTimeLabel" Text="Son ölçüm" FontSize="11" TextColor="#738099" />
+                    </VerticalStackLayout>
+                </Border>
+            </Grid>
+
+            <Border Padding="18" BackgroundColor="White" Stroke="#E4EAF2" StrokeShape="RoundRectangle 18">
+                <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto,Auto">
+                    <Label Text="UYKU" FontSize="11" CharacterSpacing="1.1" TextColor="#738099" />
+                    <Label x:Name="SleepDurationLabel" Grid.Row="1" Text="Henüz uyku verisi yok" FontSize="22" FontAttributes="Bold" TextColor="#263552" />
+                    <Label x:Name="SleepDetailsLabel" Grid.Row="2" Text="Samsung Health ile uyku eşitlemesini kontrol edin." FontSize="12" TextColor="#738099" />
+                    <Label Grid.Column="1" Grid.RowSpan="3" Text="☾" FontSize="28" TextColor="#7770C8" VerticalOptions="Center" />
+                </Grid>
+            </Border>
+
+            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                <Button x:Name="PermissionButton" Text="İzinleri ayarla" Clicked="OnRequestPermissionsClicked"
+                        BackgroundColor="#E8EDF7" TextColor="#23385F" CornerRadius="14" />
+                <Button x:Name="RefreshButton" Grid.Column="1" Text="Yenile" Clicked="OnRefreshClicked" IsEnabled="False"
+                        BackgroundColor="#355FA8" TextColor="White" CornerRadius="14" />
+            </Grid>
+            <Label x:Name="StatusLabel" Text="Health Connect kontrol ediliyor..." FontSize="12" TextColor="#68758C" />
+
+            <Border Padding="16" BackgroundColor="#FFF8EA" Stroke="#F2E6C9" StrokeShape="RoundRectangle 16">
+                <VerticalStackLayout Spacing="7">
+                    <Label Text="EKG ve canlı ölçüm hakkında" FontSize="14" FontAttributes="Bold" TextColor="#755A18" />
+                    <Label Text="Canlı nabız için saatte TeleTip uygulamasını açıp ölçümü başlatın. EgzersizClient canlı nabzı doğrudan saat sensöründen telefona aktarır. EKG dalga formu bu entegrasyon API'sinde yoktur; EKG ve ritim bildirimi için Samsung Health'i kullanın."
+                           FontSize="12" TextColor="#755A18" />
+                </VerticalStackLayout>
+            </Border>
+            <Label Text="Veriler bilgilendirme amaçlıdır; tanı veya tedavi yerine geçmez. Saat verilerinin görünmesi için Samsung Health'in Health Connect ile eşitlenmesi ve ilgili izinler gerekir."
+                   FontSize="11" TextColor="#7A869B" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
